@@ -85,17 +85,16 @@ const Slide = ({ slide, index, current, handleSlideClick }) => {
                             opacity: current === index ? 1 : 0.5,
                         }}
                         src={img_url}
+                        alt={`Recent capture, ${formatDate(date)}`}
                         onLoad={imageLoaded}
                         loading="eager"
                         decoding="sync"
                         draggable="false"
                     />
-                    <div className="absolute bottom-0 right-0 left-0 text-xs md:text-sm text-gray-100 bg-white/50 px-2 py-1">
-                        {formatDate(date)} &nbsp; | &nbsp; Krishna Jhanwar &copy; 2025
+                    <div className="absolute bottom-0 right-0 left-0 z-10 flex items-center justify-between gap-2 text-[0.65rem] md:text-xs text-neutral-100 bg-gradient-to-t from-black/80 via-black/50 to-transparent px-3 pt-6 pb-2">
+                        <span>{formatDate(date)}</span>
+                        <span className="opacity-90">&copy; {new Date().getFullYear()}<span className="hidden sm:inline"> Krishna Jhanwar</span></span>
                     </div>
-                    {current === index && (
-                        <div className="absolute inset-0 bg-black/30 transition-all duration-1000" />
-                    )}
                 </div>
             </li>
         </div>

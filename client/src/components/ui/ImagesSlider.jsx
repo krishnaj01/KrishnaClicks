@@ -7,47 +7,39 @@ const ImagesSlider = ({
     overlay = true,
     overlayClassName,
     className,
+    style,
     autoplay = true,
     direction = "up",
 }) => {
-    const [currentIndex, setCurrentIndex] = useState(Math.floor(Math.random() * images.length));
-    const [loading, setLoading] = useState(false);
+    // Images are shown as soon as each one loads instead of waiting for all of
+    // them, so the hero never sits on a black screen and one broken URL can't
+    // block the rest.
     const [loadedImages, setLoadedImages] = useState([]);
+    const [currentIndex, setCurrentIndex] = useState(0);
 
     const handleNext = () => {
-        setCurrentIndex((prevIndex) =>
-            prevIndex + 1 === images.length ? 0 : prevIndex + 1
-        );
+        setCurrentIndex((prevIndex) => prevIndex + 1);
     };
 
     const handlePrevious = () => {
-        setCurrentIndex((prevIndex) =>
-            prevIndex - 1 < 0 ? images.length - 1 : prevIndex - 1
-        );
+        setCurrentIndex((prevIndex) => prevIndex - 1);
     };
 
     useEffect(() => {
-        loadImages();
-    }, []);
-
-    const loadImages = () => {
-        setLoading(true);
-        const loadPromises = images.map((image) => {
-            return new Promise((resolve, reject) => {
-                const img = new Image();
-                img.src = image;
-                img.onload = () => resolve(image);
-                img.onerror = reject;
-            });
+        let cancelled = false;
+        // Start from a random image, then load the rest in order after it.
+        const start = Math.floor(Math.random() * images.length);
+        const ordered = images.map((_, i) => images[(start + i) % images.length]);
+        ordered.forEach((src) => {
+            const img = new Image();
+            img.src = src;
+            img.onload = () => {
+                if (!cancelled) setLoadedImages((prev) => (prev.includes(src) ? prev : [...prev, src]));
+            };
+            img.onerror = () => console.error("Failed to load hero image", src);
         });
-
-        Promise.all(loadPromises)
-            .then((loadedImages) => {
-                setLoadedImages(loadedImages);
-                setLoading(false);
-            })
-            .catch((error) => console.error("Failed to load images", error));
-    };
+        return () => { cancelled = true; };
+    }, [images]);
 
     useEffect(() => {
         const handleKeyDown = (event) => {
@@ -105,23 +97,25 @@ const ImagesSlider = ({
     };
 
     const areImagesLoaded = loadedImages.length > 0;
+    const count = loadedImages.length || 1;
+    const activeIndex = ((currentIndex % count) + count) % count;
 
     return (
         <div
             className={`overflow-hidden w-full relative flex items-center justify-center ${className}`}
-            style={{ height: "inherit", perspective: "1000px" }}
+            style={{ perspective: "1000px", ...style }}
         >
-            {areImagesLoaded && children}
-            {areImagesLoaded && overlay && (
+            {children}
+            {overlay && (
                 <div
-                    className={`absolute inset-0 bg-black/60 z-40 ${overlayClassName}`}
+                    className={`absolute inset-0 z-40 ${overlayClassName ?? "bg-black/60"}`}
                 />
             )}
             {areImagesLoaded && (
                 <AnimatePresence>
                     <motion.img
-                        key={currentIndex}
-                        src={loadedImages[currentIndex]}
+                        key={activeIndex}
+                        src={loadedImages[activeIndex]}
                         initial="initial"
                         animate="visible"
                         exit={direction === "up" ? "upExit" : "downExit"}
