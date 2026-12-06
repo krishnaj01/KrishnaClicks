@@ -99,3 +99,19 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #7d7d7d;
 }
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.35);
+  color: white;
+}
+
+/* Visible keyboard focus everywhere, without showing rings on mouse clicks */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid rgba(165, 243, 252, 0.9);
+  outline-offset: 2px;
+}

@@ -32,12 +32,12 @@ const NotFoundPage = () => {
                 <div className='flex flex-col items-center justify-center'>
                     <img src={assets.image404} alt="404-page-not-found" className='w-80 invert' />
                     <NavLink to='/'>
-                        <div className='flex items-center justify-center text-sm gap-1 text-blue-600 mt-4 cursor-pointer hover:underline ml-1 mb-5'>
+                        <div className='flex items-center justify-center text-sm gap-1 text-cyan-400 hover:text-cyan-300 mt-4 cursor-pointer hover:underline ml-1 mb-5'>
                             <FaArrowLeft />
-                            <p>Back to Home</p>
+                            <p className='text-base'>Back to Home</p>
                         </div>
                     </NavLink>
-                    <p className='text-sm text-neutral-500'>If you are the admin and trying to access the dashboard page please login first!</p>
+                    <p className='text-sm text-neutral-400 px-6'>If you are the admin and trying to access the dashboard page please login first!</p>
                 </div>
 
             </motion.section>
