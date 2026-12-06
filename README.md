@@ -1,5 +1,5 @@
 # KrishnaClicks Website
-KrishnaClicks is a personal photography portfolio showcasing moments captured through my lens. This site reflects my passion for storytelling through visuals — ranging from landscapes and portraits to street and abstract photography.
+KrishnaClicks is a personal photography portfolio showcasing moments captured through my lens. This site reflects my passion for storytelling through visuals, ranging from landscapes and portraits to street and abstract photography.
 
 Feel free to explore, get inspired, and connect!
 
@@ -13,9 +13,9 @@ https://photography.krishnajhanwar.tech/
 </div>
 
 ## 🎁 Personalization
-Feel free to fork this repository and customize it to build your own photography portfolio — update the content, swap the images, and tweak the design to reflect your style.
+Feel free to fork this repository and customize it to build your own photography portfolio. Update the content, swap the images, and tweak the design to reflect your style.
 
-If you find it helpful and end up using it, a little mention or credit would mean a lot — but no pressure. Just happy to see it put to good use!
+If you find it helpful and end up using it, a little mention or credit would mean a lot, but no pressure. Just happy to see it put to good use!
 
 ## 🛠️ Tech Stack
 - **Frontend:** React.js, HTML5, CSS3, Tailwind CSS, Aceternity UI, Magic UI
