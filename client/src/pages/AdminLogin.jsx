@@ -48,7 +48,7 @@ const AdminLogin = () => {
   };
 
   return (
-    <section className='flex flex-col items-center justify-center min-h-[63vh] text-gray-200 gap-8 pt-60'>
+    <section className='flex flex-col items-center justify-center min-h-[63vh] text-gray-200 gap-6 pt-44 pb-56 px-4'>
       <GridPattern
         width={30}
         height={30}
@@ -59,28 +59,32 @@ const AdminLogin = () => {
           "[mask-image:radial-gradient(1700px_circle_at_center,white,red)]",
         )}
       />
-      <h1 className='text-2xl'>Admin Login</h1>
-      <form className='flex flex-col gap-4' onSubmit={handleLogin}>
+      <div className='z-10 w-full max-w-sm rounded-2xl border border-zinc-700 bg-zinc-900/80 backdrop-blur-sm p-6 sm:p-8 shadow-xl'>
+        <h1 className='text-2xl font-semibold text-white text-center'>Admin Login</h1>
+        <p className='text-sm text-zinc-400 text-center mt-1 mb-6'>Sign in to manage the gallery.</p>
 
-        <div className='border bg-[#92929285] px-4 py-2 flex items-center gap-2 rounded-full focus-within:ring-1 focus-within:ring-zinc-300 transition duration-150'>
-          <FiUser />
-          <input onChange={e => setUsername(e.target.value)} type="text" placeholder='Username' id='name' value={username} required className='outline-none text-sm flex-1' />
-        </div>
-
-        <div className='border bg-[#92929285] px-4 py-2 flex items-center gap-2 rounded-full mt-4 focus-within:ring-1 focus-within:ring-zinc-300 transition duration-150'>
-          <FiLock />
-          <input onChange={e => setPassword(e.target.value)} type={`${!showPassword ? 'password' : 'text'}`} placeholder='Password' id='password' value={password} required className='flex-1 outline-none text-sm' />
-          <div onClick={togglePasswordVisibility} className='cursor-pointer hover:scale-110'>
-            {!showPassword ? <IoEyeOffOutline /> : <IoEyeOutline />}
+        <form className='flex flex-col gap-4' onSubmit={handleLogin}>
+          <label htmlFor='name' className='sr-only'>Username</label>
+          <div className='border border-zinc-600 bg-zinc-800 px-4 py-2.5 flex items-center gap-2 rounded-full focus-within:ring-2 focus-within:ring-cyan-500/60 transition duration-150'>
+            <FiUser className='text-zinc-400' />
+            <input onChange={e => setUsername(e.target.value)} type="text" placeholder='Username' id='name' autoComplete='username' value={username} required className='outline-none bg-transparent text-sm flex-1 min-w-0 placeholder:text-zinc-500' />
           </div>
-        </div>
 
-        <button disabled={loading} className={`bg-[#212020e5] z-10 w-full text-white py-2 mt-4 rounded-full cursor-pointer ${!loading ? 'hover:bg-zinc-500 hover:scale-105 transition-all duration-200' : 'bg-zinc-500'}`}>
-          {!loading ? 'Login' : <Loader className='w-3' />}
-        </button>
+          <label htmlFor='password' className='sr-only'>Password</label>
+          <div className='border border-zinc-600 bg-zinc-800 px-4 py-2.5 flex items-center gap-2 rounded-full focus-within:ring-2 focus-within:ring-cyan-500/60 transition duration-150'>
+            <FiLock className='text-zinc-400' />
+            <input onChange={e => setPassword(e.target.value)} type={`${!showPassword ? 'password' : 'text'}`} placeholder='Password' id='password' autoComplete='current-password' value={password} required className='flex-1 min-w-0 bg-transparent outline-none text-sm placeholder:text-zinc-500' />
+            <button type='button' onClick={togglePasswordVisibility} aria-label={showPassword ? 'Hide password' : 'Show password'} className='cursor-pointer text-zinc-400 hover:text-white'>
+              {!showPassword ? <IoEyeOffOutline /> : <IoEyeOutline />}
+            </button>
+          </div>
 
-      </form>
-      <p className='text-zinc-500'>
+          <button disabled={loading} className='flex items-center justify-center bg-cyan-600 w-full text-white font-semibold py-2.5 mt-2 rounded-full cursor-pointer hover:bg-cyan-500 transition-colors duration-200 disabled:bg-zinc-600 disabled:cursor-not-allowed'>
+            {!loading ? 'Login' : <Loader className='w-3' />}
+          </button>
+        </form>
+      </div>
+      <p className='z-10 text-zinc-500 text-sm text-center px-6'>
         If you're not the site admin, please avoid sending unnecessary requests. Thank you!
       </p>
     </section>

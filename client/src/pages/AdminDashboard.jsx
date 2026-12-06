@@ -9,6 +9,7 @@ import AppContext from '../contexts/AppContext.js';
 import { axiosInstance } from '../lib/axios.js';
 import { GridPattern } from '../components/ui/GridPattern.jsx';
 import { cn } from '../lib/utils.js';
+import { IconLogout, IconUpload, IconX } from '@tabler/icons-react';
 
 const createEmptyField = () => ({
   id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
@@ -38,6 +39,8 @@ const AdminDashboard = () => {
     counts[value] = (counts[value] || 0) + 1;
     return counts;
   }, {});
+
+  const readyCount = fields.filter((field) => field.url.trim()).length;
 
   const removeField = (id) => {
     setFields((prev) => {
@@ -148,7 +151,7 @@ const AdminDashboard = () => {
   };
 
   return (
-    <main className='pt-20 relative'>
+    <main className='pt-24 relative'>
       <GridPattern
         width={30}
         height={30}
@@ -158,93 +161,98 @@ const AdminDashboard = () => {
         className={cn('[mask-image:radial-gradient(1700px_circle_at_center,white,red)]')}
       />
 
-      <div className='flex justify-end p-4'>
-        <button
-          className='bg-zinc-600 z-10 text-white cursor-pointer px-4 py-2 rounded hover:bg-zinc-400 transition duration-200'
-          onClick={handleLogout}
-        >
-          Logout
-        </button>
-      </div>
-
-      <section className='min-h-[63vh] p-10 text-zinc-300 flex flex-col justify-center items-center'>
-        <h2 className='text-2xl font-bold mb-6 z-10'>Admin Dashboard</h2>
+      <section className='min-h-[63vh] px-4 sm:px-10 pt-14 pb-10 text-zinc-300 flex flex-col items-center'>
+        <div className='z-10 w-full max-w-3xl flex items-center justify-between gap-4 mb-6'>
+          <div>
+            <h2 className='text-2xl font-bold text-white'>Admin Dashboard</h2>
+            <p className='text-sm text-zinc-400'>Add new photos by pasting their image URLs.</p>
+          </div>
+          <button
+            type='button'
+            className='shrink-0 inline-flex items-center gap-2 bg-zinc-800 border border-zinc-600 text-white cursor-pointer px-4 py-2 rounded-lg hover:bg-zinc-700 transition duration-200'
+            onClick={handleLogout}
+          >
+            <IconLogout className='w-4 h-4' />
+            Logout
+          </button>
+        </div>
 
         <form
           onSubmit={handleFormSubmit}
-          className='flex z-10 flex-col justify-center items-center gap-6 border border-zinc-300 p-6 rounded-lg max-w-[56vw] w-full bg-[#39393984] shadow-lg mb-[-5em]'
+          className='flex z-10 flex-col gap-5 border border-zinc-700 p-4 sm:p-6 rounded-2xl w-full max-w-3xl bg-zinc-900/80 backdrop-blur-sm shadow-lg mb-[-5em]'
         >
-          <div className='flex flex-col items-center justify-center gap-5 w-full'>
-              <div className='flex flex-col gap-3 w-full'>
-              <div className='flex justify-between items-center gap-5 w-full'>
-                <label className='text-zinc-300 mb-2 text-lg font-semibold'>Image URLs:</label>
-              </div>
-
-              <div className='mt-2 w-full flex flex-col gap-4'>
-                {fields.map((field) => {
-                  const isDuplicate = field.url.trim() && duplicateCounts[field.url.trim()] > 1;
-
-                  return (
-                    <div
-                      key={field.id}
-                      className='grid grid-cols-[1fr_140px_auto] items-start gap-3 rounded-xl border border-zinc-600 bg-zinc-900/40 p-3'
-                    >
-                      <div className='flex flex-col gap-2'>
-                        <input
-                          type='text'
-                          value={field.url}
-                          onChange={(e) => updateField(field.id, e.target.value)}
-                          ref={(el) => {
-                            inputRefs.current[field.id] = el;
-                          }}
-                          placeholder='Paste image URL here...'
-                          className={`p-2 rounded-lg w-full bg-zinc-700 text-white focus:outline-none focus:ring-2 transition duration-200 ${isDuplicate || field.status === 'error' ? 'ring-1 ring-red-400 focus:ring-red-400' : 'focus:ring-zinc-400'}`}
-                        />
-
-                        {isDuplicate && <p className='text-sm text-red-300'>Duplicate URL is not allowed.</p>}
-
-                        {field.error && !isDuplicate && <p className='text-sm text-red-300'>{field.error}</p>}
-                      </div>
-
-                      <div className='flex items-center justify-center rounded-lg border border-zinc-700 bg-zinc-950/50 p-2 min-h-[96px]'>
-                        {field.url.trim() ? (
-                          <img
-                            src={field.url.trim()}
-                            alt='Preview'
-                            className='max-h-20 max-w-full object-contain'
-                            onLoad={() => markFieldPreviewStatus(field.id, 'loaded')}
-                            onError={() => markFieldPreviewStatus(field.id, 'error', 'Could not load image preview')}
-                          />
-                        ) : (
-                          <span className='text-xs text-zinc-500'>Preview</span>
-                        )}
-                      </div>
-
-                      <button
-                        type='button'
-                        onClick={() => removeField(field.id)}
-                        className='h-10 rounded-lg bg-zinc-700 px-3 text-white hover:bg-zinc-500'
-                        aria-label='Remove URL field'
-                      >
-                        -
-                      </button>
-                    </div>
-                  );
-                })}
-                <div ref={bottomAnchorRef} />
-              </div>
-
-              <div className='text-sm text-zinc-400 w-full'>
-                A new field appears automatically while typing in the last one. Keep every URL unique.
-              </div>
-            </div>
+          <div className='flex items-center justify-between gap-3'>
+            <label className='text-zinc-200 text-lg font-semibold'>Image URLs</label>
+            <span className='text-xs text-zinc-400'>
+              {readyCount} ready{fields.length > 1 ? ` · ${fields.length} fields` : ''}
+            </span>
           </div>
 
+          <div className='w-full flex flex-col gap-3'>
+            {fields.map((field, index) => {
+              const isDuplicate = field.url.trim() && duplicateCounts[field.url.trim()] > 1;
+
+              return (
+                <div
+                  key={field.id}
+                  className='grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_120px_auto] items-start gap-3 rounded-xl border border-zinc-700 bg-zinc-950/50 p-3'
+                >
+                  <div className='flex flex-col gap-2 min-w-0'>
+                    <input
+                      type='url'
+                      value={field.url}
+                      onChange={(e) => updateField(field.id, e.target.value)}
+                      ref={(el) => {
+                        inputRefs.current[field.id] = el;
+                      }}
+                      aria-label={`Image URL ${index + 1}`}
+                      placeholder='Paste image URL here...'
+                      className={`p-2.5 rounded-lg w-full bg-zinc-800 text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 transition duration-200 ${isDuplicate || field.status === 'error' ? 'ring-1 ring-red-400 focus:ring-red-400' : 'focus:ring-cyan-500/70'}`}
+                    />
+
+                    {isDuplicate && <p className='text-sm text-red-300'>Duplicate URL is not allowed.</p>}
+
+                    {field.error && !isDuplicate && <p className='text-sm text-red-300'>{field.error}</p>}
+                  </div>
+
+                  <button
+                    type='button'
+                    onClick={() => removeField(field.id)}
+                    className='sm:order-last h-10 w-10 flex items-center justify-center rounded-lg bg-zinc-800 text-zinc-300 hover:bg-red-500/80 hover:text-white transition-colors cursor-pointer'
+                    aria-label='Remove URL field'
+                    title='Remove'
+                  >
+                    <IconX className='w-4 h-4' />
+                  </button>
+
+                  <div className='col-span-2 sm:col-span-1 flex items-center justify-center rounded-lg border border-zinc-800 bg-zinc-950/70 p-2 min-h-[96px]'>
+                    {field.url.trim() ? (
+                      <img
+                        src={field.url.trim()}
+                        alt='Preview'
+                        className='max-h-40 sm:max-h-20 max-w-full object-contain'
+                        onLoad={() => markFieldPreviewStatus(field.id, 'loaded')}
+                        onError={() => markFieldPreviewStatus(field.id, 'error', 'Could not load image preview')}
+                      />
+                    ) : (
+                      <span className='text-xs text-zinc-500'>Preview</span>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+            <div ref={bottomAnchorRef} />
+          </div>
+
+          <p className='text-sm text-zinc-400'>
+            A new field appears automatically while typing in the last one. Keep every URL unique.
+          </p>
+
           <button
-            disabled={loading}
-            className='bg-zinc-500 cursor-pointer text-white px-6 py-2 rounded-lg hover:bg-neutral-400 transition duration-200'
+            disabled={loading || readyCount === 0}
+            className='self-center inline-flex items-center justify-center gap-2 min-w-40 bg-cyan-600 cursor-pointer text-white font-semibold px-6 py-2.5 rounded-lg hover:bg-cyan-500 transition duration-200 disabled:bg-zinc-700 disabled:text-zinc-400 disabled:cursor-not-allowed'
           >
-            {loading ? <Loader className='w-4' /> : 'Upload'}
+            {loading ? <Loader className='w-4' /> : <><IconUpload className='w-4 h-4' />{`Upload${readyCount ? ` ${readyCount} image${readyCount === 1 ? '' : 's'}` : ''}`}</>}
           </button>
         </form>
 

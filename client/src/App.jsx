@@ -13,6 +13,13 @@ import Gallery from './pages/Gallery'
 import About from './pages/About'
 import Home from './pages/Home'
 
+// Checked on every visit to the route (not once when App first renders), so the
+// dashboard is reachable right after logging in without a page refresh.
+const AdminRoute = () => {
+  const isAdmin = localStorage.getItem('admin') === import.meta.env.VITE_ADMIN;
+  return isAdmin ? <AdminDashboard /> : <NotFoundPage />;
+};
+
 const App = () => {
   return (
     <main className="relative min-h-screen bg-black">
@@ -27,7 +34,7 @@ const App = () => {
 
         <Route path='/secure-admin/login-access' element={<AdminLogin />} />
 
-        {localStorage.getItem('admin') === import.meta.env.VITE_ADMIN && <Route path='/secure-admin/dashboard' element={<AdminDashboard />} />}
+        <Route path='/secure-admin/dashboard' element={<AdminRoute />} />
 
         <Route path='*' element={<NotFoundPage />} />
 
