@@ -5,6 +5,7 @@ import { FloatingDock } from "./ui/FloatingDock";
 import {
     IconBrandGithub,
     IconBrandLinkedin,
+    IconBrandX,
     IconBrandInstagram,
     IconMail,
     IconWorld
@@ -15,35 +16,42 @@ export default function ContactMe() {
         {
             title: "Portfolio",
             icon: (
-                <IconWorld className="rotate-270 sm:rotate-0 h-full w-full text-neutral-500 dark:text-neutral-300" />
+                <IconWorld className="h-full w-full text-neutral-500 dark:text-neutral-300" />
             ),
             href: "https://www.krishnajhanwar.tech/",
         },
         {
             title: "Instagram",
             icon: (
-                <IconBrandInstagram className="rotate-270 sm:rotate-0 h-full w-full text-neutral-500 dark:text-neutral-300" />
+                <IconBrandInstagram className="h-full w-full text-neutral-500 dark:text-neutral-300" />
             ),
             href: "https://www.instagram.com/krishna.jhanwar01/",
         },
         {
             title: "GitHub",
             icon: (
-                <IconBrandGithub className="rotate-270 sm:rotate-0 h-full w-full text-neutral-500 dark:text-neutral-300" />
+                <IconBrandGithub className="h-full w-full text-neutral-500 dark:text-neutral-300" />
             ),
             href: "https://github.com/krishnaj01",
         },
         {
             title: "LinkedIn",
             icon: (
-                <IconBrandLinkedin className="rotate-270 sm:rotate-0 h-full w-full text-neutral-500 dark:text-neutral-300" />
+                <IconBrandLinkedin className="h-full w-full text-neutral-500 dark:text-neutral-300" />
             ),
             href: "https://www.linkedin.com/in/krishna-jhanwar/",
         },
         {
+            title: "X",
+            icon: (
+                <IconBrandX className="h-full w-full text-neutral-500 dark:text-neutral-300" />
+            ),
+            href: "https://x.com/krishna_jh01",
+        },
+        {
             title: "Mail",
             icon: (
-                <IconMail className="rotate-270 sm:rotate-0 h-full w-full text-neutral-500 dark:text-neutral-300" />
+                <IconMail className="h-full w-full text-neutral-500 dark:text-neutral-300" />
             ),
             href: "mailto:krishna.jhanwar2005@gmail.com",
         },
@@ -61,10 +69,7 @@ export default function ContactMe() {
             className="flex flex-col gap-4 items-center justify-center mt-6 sm:mt-8 w-full"
         >
             <p className="lg:hidden text-zinc-200 text-xl md:text-2xl font-medium">Contact Me:</p>
-            <FloatingDock
-                items={links}
-                mobileClassName="-translate-x-33"
-            />
+            <FloatingDock items={links} />
         </motion.div>
     );
 }

@@ -17,36 +17,26 @@ export const FloatingDock = ({ items, desktopClassName, mobileClassName }) => {
     );
 };
 
-const FloatingDockMobile = ({ items, className }) => {
+const FloatingDockMobile = ({ items, className = "" }) => {
     return (
-        <div className={`relative ml-6 block md:hidden ${className} rotate-90`}>
-            <AnimatePresence>
-                <motion.div
-                    layoutId="nav"
-                    className="absolute bottom-full mb-4 inset-x-0 flex flex-col gap-4">
-                    {items.map((item, idx) => (
-                        <motion.div
-                            key={item.title}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{
-                                opacity: 0,
-                                y: 10,
-                                transition: {
-                                    delay: idx * 0.05,
-                                },
-                            }}
-                            transition={{ delay: (items.length - 1 - idx) * 0.05 }}>
-                            <a href={item.href} key={item.title} target="_blank" className="relative h-10 w-10 rounded-full bg-cyan-700 flex items-center justify-center">
-                                <Noise1 />
-                                <div className="h-5 w-5">
-                                    {item.icon}
-                                </div>
-                            </a>
-                        </motion.div>
-                    ))}
-                </motion.div>
-            </AnimatePresence>
+        <div className={`flex md:hidden flex-wrap justify-center gap-3 ${className}`}>
+            {items.map((item, idx) => (
+                <motion.a
+                    key={item.title}
+                    href={item.href}
+                    target="_blank"
+                    aria-label={item.title}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: idx * 0.05 }}
+                    className="relative h-10 w-10 rounded-full bg-cyan-700 flex items-center justify-center"
+                >
+                    <Noise1 />
+                    <div className="h-5 w-5">
+                        {item.icon}
+                    </div>
+                </motion.a>
+            ))}
         </div>
     );
 };
