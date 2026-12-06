@@ -23,22 +23,22 @@ export const homeBackgroundImage = import.meta.env.VITE_HOME_BACKGROUND_IMAGE;
 export const profilePageGridContent = [
     {
         title: "My Gear",
-        description: "I primarily use my phone for vibrant shots and occasionally experiment with TPS cameras for better techniques.",
+        description: "I mostly shoot on my phone. My time with TPS also got me hands-on with proper cameras.",
         image: camera,
     },
     {
         title: "Editing Enthusiast",
-        description: "Photography doesn't end with capturing the shot—I love editing photos to enhance colors, contrasts, and light, transforming moments into striking images with fine-tuned details and a creative touch.",
+        description: "Photography doesn't end with the shot. I love editing to bring out the color, contrast, and light.",
         image: editing_logos,
     },
     {
         title: "What Drives Me",
-        description: "For me, photography is about capturing unnoticed emotions and moments — whether it's an object, nature's serenity, or life's pulse on the streets.",
+        description: "I like capturing the small moments people walk past, whether it's an object, a quiet bit of nature, or everyday life on the streets.",
         image: car,
     },
     {
         title: "My Journey",
-        description: "As a core member of The Pixel Snappers (TPS), IIT Bhilai, I've explored diverse photography styles — from street and nature photography to portrait and event coverage. My curiosity and dedication have driven me to experiment with unique perspectives and editing techniques, always seeking to refine my craft. Being part of TPS has helped me hone my skills, experiment with different styles, and deepen my love for photography.",
+        description: "A big part of my photography started at The Pixel Snappers (TPS), the photography club of IIT Bhilai, where I was a core member. Shooting street, nature, portraits, and events with the club taught me how to look for a frame and how to edit with intent. I've moved on since, but I owe TPS a lot for shaping the way I see and shoot. Today I keep exploring on my own, one photo at a time.",
         image: journey,
     }
 ]

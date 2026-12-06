@@ -6,7 +6,7 @@ export const LampContainer = ({ children, className }) => {
   return (
     <div
       className={cn(
-        "pt-48 md:pt-36 lg:pt-64 relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-slate-950 w-full rounded-md z-0",
+        "pt-36 sm:pt-48 md:pt-36 lg:pt-64 relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-slate-950 w-full rounded-md z-0",
         className
       )}
     >
