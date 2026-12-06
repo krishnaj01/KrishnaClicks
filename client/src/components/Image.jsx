@@ -10,11 +10,10 @@ import AppContext from '../contexts/AppContext.js';
 import { formatDate } from '../utils/index.js';
 import { axiosInstance } from '../lib/axios';
 
-import ImageListItem from '@mui/material/ImageListItem';
-
 const Image = ({ image }) => {
 
     const [loading, setLoading] = useState(false);
+    const [loaded, setLoaded] = useState(false);
     const location = useLocation();
     const { images, setImages } = useContext(AppContext);
 
@@ -54,10 +53,9 @@ const Image = ({ image }) => {
     };
 
     return (
-        <ImageListItem
-            key={image.id}
+        <div
             onContextMenu={handleContextMenu}
-            className='relative w-full group border-2 border-zinc-300 rounded-t-xl overflow-hidden'
+            className='relative w-full group rounded-xl overflow-hidden ring-1 ring-white/15 hover:ring-white/40 bg-zinc-900 transition-shadow duration-300 hover:shadow-[0_8px_30px_rgba(255,255,255,0.08)]'
         >
             <Lens
                 zoomFactor={1.7}
@@ -65,9 +63,11 @@ const Image = ({ image }) => {
             >
                 <img
                     src={image.img_url}
+                    alt={`Photograph by Krishna Jhanwar, ${formatDate(image.date)}`}
                     loading="lazy"
                     draggable="false"
-                    className="w-full h-auto duration-300 group-hover:scale-105"
+                    onLoad={() => setLoaded(true)}
+                    className={`block w-full h-auto transition-[opacity,transform] duration-500 group-hover:scale-105 ${loaded ? 'opacity-100' : 'opacity-0 min-h-60'}`}
                 />
 
                 {localStorage.getItem('admin') === import.meta.env.VITE_ADMIN && location.pathname === '/secure-admin/dashboard' &&
@@ -79,11 +79,12 @@ const Image = ({ image }) => {
                     </button>
                 }
 
-                <div className="absolute bottom-0 text-center right-0 left-0 text-xs md:text-sm text-gray-100 bg-white/50 px-2 py-1">
-                    {formatDate(image.date)} &nbsp; | &nbsp; Krishna Jhanwar &copy; 2025
+                <div className="absolute bottom-0 right-0 left-0 flex items-center justify-between gap-2 text-[0.7rem] md:text-xs text-neutral-100 bg-gradient-to-t from-black/80 via-black/50 to-transparent px-3 pt-6 pb-2">
+                    <span>{formatDate(image.date)}</span>
+                    <span className="opacity-90">&copy; {new Date().getFullYear()} Krishna Jhanwar</span>
                 </div>
             </Lens>
-        </ImageListItem>
+        </div>
     )
 }
 
