@@ -50,10 +50,14 @@ const About = () => {
               src={assets.myself}
               alt="Krishna Jhanwar"
               draggable={false}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0, y: 100 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: 0.4, duration: 0.6, ease: "easeInOut" }}
+              transition={{
+                delay: 0.4,
+                duration: 0.8,
+                ease: "easeInOut",
+              }}
               className="md:hidden mb-6 size-28 rounded-full object-cover object-[50%_6%] ring-2 ring-cyan-400/70 ring-offset-4 ring-offset-slate-950"
             />
             <motion.p
