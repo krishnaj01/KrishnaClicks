@@ -84,7 +84,7 @@ export const LampContainer = ({ children, className }) => {
 
         <div className="absolute inset-auto z-40 h-40 md:h-44 lg:h-44 w-full -translate-y-[10rem] md:-translate-y-[11rem] lg:-translate-y-[12.5rem] bg-slate-950"></div>
       </div>
-      <div className="relative z-50 flex -translate-y-12 md:-translate-y-40 lg:-translate-y-20 flex-col items-center px-5">
+      <div className="relative z-50 flex -translate-y-12 md:-translate-y-32 lg:-translate-y-20 flex-col items-center px-5">
         {children}
       </div>
     </div>

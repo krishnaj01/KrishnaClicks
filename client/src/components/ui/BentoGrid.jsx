@@ -14,7 +14,7 @@ export const BentoGrid = ({ className, children }) => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{
-                delay: 0.9,
+                delay: 0.5,
                 duration: 0.8,
                 ease: "easeInOut",
             }}
