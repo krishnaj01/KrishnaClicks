@@ -5,18 +5,22 @@ import { profilePageGridContent } from '../assets/assets.js'
 const ProfilePageGrid = () => {
     return (
         <BentoGrid>
-            {profilePageGridContent.map((item, i) => (
-                <BentoGridItem
-                    key={i}
-                    title={item.title}
-                    description={item.description}
-                    header={item.header}
-                    image={item.image}
-                    className={i === 3 ? "md:col-span-3" : ""}
-                    divClassName = {i === 3 ? "md:flex md:items-center md:justify-center" : ""}
-                    imageClassName={i==3 ? "hidden sm:block md:w-80" : ""}
-                />
-            ))}
+            {profilePageGridContent.map((item, i) => {
+                // The journey card is the long, full-width one: below md it grows with
+                // its text and stacks the image underneath; from md up it sits side by side.
+                const isJourney = i === profilePageGridContent.length - 1;
+                return (
+                    <BentoGridItem
+                        key={item.title}
+                        title={item.title}
+                        description={item.description}
+                        image={item.image}
+                        className={isJourney ? "h-auto sm:h-auto min-h-60 md:col-span-3" : ""}
+                        divClassName={isJourney ? "md:flex md:items-center md:justify-center md:gap-4" : ""}
+                        imageClassName={isJourney ? "mx-auto mt-4 h-36 w-auto object-contain md:mt-0 md:h-auto md:w-80" : ""}
+                    />
+                );
+            })}
         </BentoGrid>
     )
 }
